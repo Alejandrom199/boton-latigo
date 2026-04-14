@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botón Látigo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #1a1a1a;
+            font-family: sans-serif;
+            /* Evita que se seleccione el texto al hacer tap rápido en móviles */
+            user-select: none; 
+            -webkit-user-select: none;
+        }
+
+        .boton-broma {
+            padding: 40px;
+            cursor: pointer;
+            border: none;
+            border-radius: 50%;
+            background-color: #ff4757;
+            transition: transform 0.1s, background-color 0.1s;
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.4);
+            border-bottom: 8px solid #ff1e33;
+            /* Centramos la imagen dentro del botón */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .boton-broma:active {
+            transform: scale(0.95) translateY(4px);
+            border-bottom: 4px solid #ff1e33;
+            background-color: #ff5e6d;
+        }
+
+        .latigo {
+            width: 150px;
+            height: 150px;
+            /* Evita que la imagen sea arrastrada por accidente */
+            pointer-events: none; 
+        }
+    </style>
+</head>
+<body>
+
+    <button class="boton-broma" id="btnSonido">
+        <img class="latigo" src="latigo.png" alt="latigo">
+    </button>
+
+    <script>
+        // 1. Carga tu archivo de audio externo aquí
+        // Asegúrate de que el archivo .mp3 esté en la misma carpeta que tu index.html
+        const sonido = new Audio('latigo.mp3'); 
+
+        const boton = document.getElementById('btnSonido');
+        
+        // 2. Escucha el toque en la pantalla
+        boton.addEventListener('pointerdown', (e) => {
+            e.preventDefault(); // Evita comportamientos por defecto
+            
+            // 3. Reiniciamos el audio a 0 por si el usuario hace tap muy rápido
+            sonido.currentTime = 0; 
+            
+            // 4. Reproducimos el sonido
+            sonido.play().catch(error => {
+                console.error("El navegador bloqueó la reproducción:", error);
+            });
+        });
+    </script>
+</body>
+</html>
